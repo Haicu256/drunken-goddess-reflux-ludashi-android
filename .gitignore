@@ -1,0 +1,17 @@
+*.jks
+*.keystore
+*.apk
+*.idsig
+*.zip
+*.tzst
+*.pak
+*.ucas
+*.utoc
+*.exe
+*.dll
+*.sav
+*.png
+*.mp4
+*.log
+__pycache__/
+.DS_Store
