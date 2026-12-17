@@ -589,7 +589,7 @@ public final class DrunkenGoddessBootstrap {
                 prepareEnvironment(activity, needExtract);
                 String shortcutPath = new File(activity.getFilesDir(),
                     "imagefs/home/xuser-1/.wine/drive_c/users/xuser/Desktop/DrunkenGoddessReflux.desktop").getAbsolutePath();
-                activity.runOnUiThread(new LaunchTask(activity, shortcutPath));
+                DgrUpdateChecker.checkAndPrompt(activity, new LaunchTask(activity, shortcutPath));
             } catch (Throwable t) {
                 activity.runOnUiThread(new ErrorTask(activity, String.valueOf(t.getMessage())));
             } finally {

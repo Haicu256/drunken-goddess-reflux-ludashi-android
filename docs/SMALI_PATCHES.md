@@ -6,7 +6,7 @@ Tài liệu này liệt kê toàn bộ các file đã chỉnh sửa trực tiế
 - Đổi `package="com.drunkengoddess.reflux"`, `android:label="Drunken Goddess Reflux"`.
 - Thêm quyền `MANAGE_EXTERNAL_STORAGE` (giải nén và đọc game mod-friendly tại `/sdcard/Games/DrunkenGoddessReflux`) và `REQUEST_IGNORE_BATTERY_OPTIMIZATIONS`.
 - Gắn `android:appCategory="game"` và `android:isGame="true"` để Android / Game Space nhận diện tự động.
-- Đặt `versionCode: 65`, `versionName: 5.0.1` trong `apktool.yml` (xóa thư mục `build/` trước khi `apktool b -f` để tránh cache manifest cũ).
+- Đặt `versionCode: 66`, `versionName: 5.0.2` trong `apktool.yml` (xóa thư mục `build/` trước khi `apktool b -f` để tránh cache manifest cũ).
 
 ## 2. `com/winlator/cmod/steam/SteamLibrary.smali`
 - Phương thức `getArtworkVersion()I`: bọc lệnh đọc `artworkRevision.getIntValue()` trong `try/catch (Ljava/lang/IllegalStateException;)` và trả về `0` khi Compose Snapshot chưa khởi tạo xong ở lần mở lạnh.
@@ -15,10 +15,15 @@ Tài liệu này liệt kê toàn bộ các file đã chỉnh sửa trực tiế
 - Gọi `DrunkenGoddessBootstrap.ensureOnboardingFlag(this)` để bỏ qua màn hình onboarding mặc định của Winlator.
 - Gọi `DrunkenGoddessBootstrap.maybeAutoLaunch(this)` và `DrunkenGoddessBootstrap.onRootFSReady(this)` để tự xin quyền, giải nén `assets/game_data.zip`, tạo/cập nhật container, vá `.exe`, và tự khởi chạy thẳng game.
 
-## 4. `com/winlator/cmod/widget/InputControlsView.smali` + `DgrControlsToggle.java`
-- `onDetachedFromWindow()`: gọi `DgrControlsToggle.reset()`.
-- `onDraw(Canvas)`: khi `DgrControlsToggle.isHidden()` là `true`, bỏ qua vẽ tất cả các phần tử điều khiển nhưng vẫn luôn gọi `DgrControlsToggle.drawButton(canvas, width, height)` để vẽ nút `ẨN` / `HIỆN` ở góc trên bên trái.
-- `onTouchEvent(MotionEvent)`: chuyển sự kiện qua `DgrControlsToggle.handleTouch()` trước; nếu trả về `2` (vừa ẩn), nhả toàn bộ phím đang nhấn và `invalidate()`; nếu đang ẩn thì không chặn thao tác chạm vào màn hình game bên dưới.
+## 4. `com/winlator/cmod/widget/InputControlsView.smali` + `DgrControlsToggle.java` + `DgrLoadingOverlay.java`
+- `onDetachedFromWindow()`: gọi `DgrControlsToggle.reset()` và `DgrLoadingOverlay.reset()`.
+- `onDraw(Canvas)`: khi `DgrControlsToggle.isHidden()` là `true`, bỏ qua vẽ tất cả các phần tử điều khiển nhưng vẫn luôn gọi `DgrControlsToggle.drawButton(canvas, width, height)` để vẽ nút `ẨN` / `HIỆN` ở góc trên bên trái; sau đó gọi `DgrLoadingOverlay.draw(canvas, width, height, this)` để vẽ thông báo màn hình đen Kiểu 3 trong lúc game đang nạp.
+- `onTouchEvent(MotionEvent)`: gọi `DgrLoadingOverlay.onUserTouchDown()` ở `ACTION_DOWN` (không nuốt chạm), sau đó chuyển sự kiện qua `DgrControlsToggle.handleTouch()`; nếu trả về `2` (vừa ẩn), nhả toàn bộ phím đang nhấn và `invalidate()`; nếu đang ẩn thì không chặn thao tác chạm vào màn hình game bên dưới.
+
+## 4b. `com/winlator/cmod/XServerDisplayActivity.smali` & `DgrUpdateChecker.java`
+- `XServerDisplayActivity.lambda$setupUI$15()` (và fallback `XServerDisplayActivity$3.onUpdateWindowContent`): ngay sau `preloaderDialog.closeOnUiThread()`, gọi `DgrLoadingOverlay.start(inputControlsView)` để bật thông báo Kiểu 3 đúng khoảnh khắc màn hình đen xuất hiện.
+- `WinHandler.smali`: khi nhận gói `0x7e` trạng thái con trỏ từ `version.dll`, gọi `DgrLoadingOverlay.onCursorState(cursorFree)` để tự mờ ẩn thông báo khi game vào màn hình chính.
+- `DrunkenGoddessBootstrap$SetupWorker.run()`: gọi `DgrUpdateChecker.checkAndPrompt(activity, launchTask)` kiểm tra GitHub Releases (`releases/latest`) trước khi khởi chạy `XServerDisplayActivity`.
 
 ## 5. `com/winlator/cmod/inputcontrols/ControlElement.smali` & `WinHandler.smali`
 - Bỏ cơ chế tự ẩn D-Pad để D-Pad luôn hiển thị ổn định trên mọi máy.

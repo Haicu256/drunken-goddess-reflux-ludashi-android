@@ -1,5 +1,24 @@
 # Changelog
 
+## v5.0.2 (`versionCode=66`) — 2026-12-17
+
+### Tính năng mới (New Features)
+- **Thông báo màn hình đen lúc khởi động (Kiểu 3 — `DgrLoadingOverlay.java`)**:
+  - Tự động hiển thị ngay khi Winlator ẩn màn loading container và chuyển sang màn hình đen nạp UE5/shader (`XServerDisplayActivity.lambda$setupUI$15()` → `DgrLoadingOverlay.start(inputControlsView)`).
+  - Giao diện hộp bo góc bán trong suốt ở chính giữa màn hình, đồng bộ viền với nút `ẨN`, gồm vòng xoay mượt + dòng chữ **"Chờ xíu, load khúc này hơi lâu..."** + dòng phụ đếm giây **"Đang nạp dữ liệu & shader (Xs) — không phải bị đơ đâu nhé"**.
+  - Không chặn cảm ứng (`touch-through`), tự động mờ dần và biến mất (`450ms`) ngay khi game vào màn hình chính (`WinHandler` nhận gói `0x7e` `free=1` từ `version.dll`) hoặc tối đa 45 giây, **0% CPU sau khi ẩn**.
+- **Tự động kiểm tra bản cập nhật mới từ GitHub Releases (`DgrUpdateChecker.java`)**:
+  - Chạy nền qua `https://api.github.com/repos/Haicu256/drunken-goddess-reflux-ludashi-android/releases/latest` (timeout `3 giây`), không cần thêm quyền mới, bỏ qua hoàn toàn im lặng nếu mất mạng hoặc đã là bản mới nhất.
+  - Khi có tag mới hơn `versionName` đang cài: hiện hộp thoại tiếng Việt kèm tóm tắt thay đổi và 3 nút **Tải cập nhật** (mở thẳng link APK cài đè giữ save), **Để sau**, và **Bỏ qua bản này**.
+
+### Xác minh phát hành (Verification)
+- **APK**: `DrunkenGoddessReflux-Ludashi-AllInOne.apk` (`1,726,921,999 bytes`)
+- **SHA-256**: `2e8ad2bfdcc194ec655a38d645a8306a7ef7bd94153b2f0e43b94c0c37fc96e6`
+- **Chữ ký**: `apksigner verify --min-sdk-version 21` → `v1=true`, `v2=true`, `v3=true` (`Number of signers: 1`).
+- **Kiểm thử**: 11/11 unit test so sánh phiên bản + test API GitHub thực tế + cài đè & chụp ảnh kiểm chứng trực tiếp trên vivo iQOO Z9 CN (`V2361A`).
+
+---
+
 ## v5.0.1 (`versionCode=65`) — 2026-12-17
 
 ### Sửa lỗi (Fixes)

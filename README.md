@@ -1,11 +1,11 @@
-# Drunken Goddess Reflux — Android All-in-One (Winlator Ludashi v5.0.1)
+# Drunken Goddess Reflux — Android All-in-One (Winlator Ludashi v5.0.2)
 
 Bản đóng gói **All-in-One APK** dành cho Android chạy **Drunken Goddess Reflux** (`PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe`) trên nền **Winlator Ludashi (Bionic / FEXCore 2611 / Proton 11.0-7 ARM64EC / DXVK 2.7.1 / Turnip 27.0.0)**, tích hợp sẵn **Việt hóa chọn ngôn ngữ riêng**, **bộ phím ảo + nút ẨN/HIỆN**, tự động cấp quyền và giải nén mod-friendly vào bộ nhớ ngoài.
 
-> **Tải APK mới nhất:** [Releases v5.0.1](https://github.com/Haicu256/drunken-goddess-reflux-ludashi-android/releases/tag/v5.0.1)
-> - Package ID: `com.drunkengoddess.reflux` (`versionCode=65`, `versionName=5.0.1`)
-> - File: `DrunkenGoddessReflux-Ludashi-AllInOne.apk` (`1,726,909,711 bytes` / `1.61 GiB`)
-> - SHA-256: `8a40d44c11838d854d2cbfadcf411cca23482df6229ab98425a2c54b9655a0d7`
+> **Tải APK mới nhất:** [Releases v5.0.2](https://github.com/Haicu256/drunken-goddess-reflux-ludashi-android/releases/tag/v5.0.2)
+> - Package ID: `com.drunkengoddess.reflux` (`versionCode=66`, `versionName=5.0.2`)
+> - File: `DrunkenGoddessReflux-Ludashi-AllInOne.apk` (`1,726,921,999 bytes` / `1.61 GiB`)
+> - SHA-256: `2e8ad2bfdcc194ec655a38d645a8306a7ef7bd94153b2f0e43b94c0c37fc96e6`
 > - Chữ ký APK: **v1 + v2 + v3** (tương thích rộng các hãng OEM Android 9–15)
 
 ---
@@ -22,6 +22,9 @@ Bản đóng gói **All-in-One APK** dành cho Android chạy **Drunken Goddess 
 - **Tương thích mọi máy Snapdragon được Ludashi hỗ trợ**:
   - Mặc định tự trích xuất và kiểm tra `GPUInformation.isDriverSupported("turnip27.0.0", ctx)`; nếu thiết bị/GPU không hỗ trợ Turnip 27.0.0 sẽ **tự động hạ về driver Vulkan hệ thống (`System`)** thay vì treo/báo `Shutdown`.
   - Nhận diện tự động Android Game Space (`android:appCategory="game"`, `android:isGame="true"`).
+- **Thông báo màn hình đen khi khởi động & Tự báo cập nhật GitHub (`v5.0.2`)**:
+  - Tự hiển thị hộp thông báo kèm vòng xoay & bộ đếm giây (`"Chờ xíu, load khúc này hơi lâu..."`) trong lúc màn hình đen nạp UE5/shader để người mới không tưởng bị đơ; tự mờ ẩn khi game hiện hình (`0%` CPU sau khi ẩn).
+  - Tự kiểm tra GitHub Release mới khi mở app (chạy nền, mất mạng tự bỏ qua im lặng) và hiện hộp thoại tải APK cài đè giữ nguyên save.
 - **Điều khiển tối ưu cho màn hình cảm ứng**:
   - **D-Pad luôn hiển thị** ở góc dưới bên trái (`x=0.13, y=0.72, scale=1.15`) với **hitbox hình chữ thập** (`arm = 22%` chiều rộng) để không che/dính thao tác bấm các lá bài ở góc.
   - **Nút `ẨN` / `HIỆN`** ở góc trên bên trái màn hình (nằm gọn trong viền đen, không đè nút `[≡ ESC]`) cho phép ẩn/hiện toàn bộ phím ảo chỉ bằng 1 chạm.
@@ -116,6 +119,8 @@ Thiết bị đo: **vivo iQOO Z9 CN (`V2361A`, Snapdragon 7 Gen 3 / Adreno 720, 
 
 - `src/java/com/winlator/cmod/DrunkenGoddessBootstrap.java` — Tự động xin quyền, giải nén `game_data.zip`, cấu hình container, kiểm tra/fallback driver GPU, vá nhị phân Electra, viết `Engine.ini` & cập nhật `controls-5.icp` / `version.dll`.
 - `src/java/com/winlator/cmod/DgrControlsToggle.java` — Nút `ẨN` / `HIỆN` toàn bộ phím ảo góc trên bên trái.
+- `src/java/com/winlator/cmod/DgrLoadingOverlay.java` — Thông báo màn hình đen lúc khởi động Kiểu 3 (vòng xoay, đếm giây, tự ẩn khi game lên hình).
+- `src/java/com/winlator/cmod/DgrUpdateChecker.java` — Bộ kiểm tra bản phát hành mới từ GitHub Releases (`Haicu256/drunken-goddess-reflux-ludashi-android`).
 - `src/stubs/` — Các lớp stub Java phục vụ biên dịch độc lập các class bootstrap/toggle sang DEX/Smali.
 - `src/vi_patch/build_vi2_dll.py` — Script biên dịch & vá section `.vi2` vào `version.dll` (Tiếng Việt không ghi đè ngôn ngữ gốc + cầu nối trạng thái chuột).
 - `config/controls-5.icp` — Cấu hình bố cục phím ảo mặc định (D-Pad, OK, BACK, Q, E, MENU).
