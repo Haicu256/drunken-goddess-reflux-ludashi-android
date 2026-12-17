@@ -87,6 +87,64 @@ public final class DrunkenGoddessBootstrap {
         + "gc.AllowParallelGC=False\r\n"
         + "gc.TimeBetweenPurgingPendingKillObjects=30\r\n";
 
+    private static final String GAME_USER_SETTINGS_CONTENT =
+        ";METADATA=(Diff=true, UseCommands=true)\r\n"
+        + "[ScalabilityGroups]\r\n"
+        + "sg.ResolutionQuality=66.6667023\r\n"
+        + "sg.ViewDistanceQuality=0\r\n"
+        + "sg.AntiAliasingQuality=0\r\n"
+        + "sg.ShadowQuality=0\r\n"
+        + "sg.GlobalIlluminationQuality=0\r\n"
+        + "sg.ReflectionQuality=0\r\n"
+        + "sg.PostProcessQuality=0\r\n"
+        + "sg.TextureQuality=0\r\n"
+        + "sg.EffectsQuality=3\r\n"
+        + "sg.FoliageQuality=0\r\n"
+        + "sg.ShadingQuality=0\r\n"
+        + "sg.LandscapeQuality=0\r\n"
+        + "\r\n"
+        + "[/Script/Bacchus.BCS_GameUserSettings]\r\n"
+        + "TextSpeedType=EBCS_TextSpeedType_Maximum\r\n"
+        + "SoundVolumeMaster=100\r\n"
+        + "SoundVolumeBGM=100\r\n"
+        + "SoundVolumeSE=100\r\n"
+        + "SoundVolumeVoice=100\r\n"
+        + "LookSensitivityMouse=2\r\n"
+        + "LookSensitivityGamepad=2\r\n"
+        + "bInvertLookYMouse=False\r\n"
+        + "bInvertLookYGamepad=False\r\n"
+        + "MoveKeyPreset=WASD\r\n"
+        + "BorderlessRenderResolution=(X=854,Y=480)\r\n"
+        + "bBacchusDefaultsApplied=True\r\n"
+        + "bMoveKeyPresetInitialized=True\r\n"
+        + "bUseVSync=False\r\n"
+        + "bUseDynamicResolution=False\r\n"
+        + "ResolutionSizeX=1280\r\n"
+        + "ResolutionSizeY=720\r\n"
+        + "LastUserConfirmedResolutionSizeX=1280\r\n"
+        + "LastUserConfirmedResolutionSizeY=720\r\n"
+        + "FullscreenMode=1\r\n"
+        + "LastConfirmedFullscreenMode=1\r\n"
+        + "PreferredFullscreenMode=1\r\n"
+        + "DisplayID=\r\n"
+        + "DisplayIndex=-1\r\n"
+        + "LastUserConfirmedDisplayID=\r\n"
+        + "LastUserConfirmedDisplayIndex=-1\r\n"
+        + "Version=5\r\n"
+        + "AudioQualityLevel=0\r\n"
+        + "LastConfirmedAudioQualityLevel=0\r\n"
+        + "FrameRateLimit=30.000000\r\n"
+        + "DynamicResolutionFrameTarget=0.000000\r\n"
+        + "DesiredScreenWidth=1280\r\n"
+        + "DesiredScreenHeight=720\r\n"
+        + "LastUserConfirmedDesiredScreenWidth=1280\r\n"
+        + "LastUserConfirmedDesiredScreenHeight=720\r\n"
+        + "bUseHDRDisplayOutput=False\r\n"
+        + "bUseHDRDisplayCalibration=False\r\n"
+        + "\r\n"
+        + "[/Script/Engine.GameUserSettings]\r\n"
+        + "bUseDesiredScreenHeight=False\r\n";
+
     private static volatile boolean settingUp = false;
     private static volatile boolean storageDialogShowing = false;
     private static volatile boolean askedBatteryThisSession = false;
@@ -367,6 +425,12 @@ public final class DrunkenGoddessBootstrap {
             writeText(engineIni, ENGINE_INI_CONTENT);
             engineIni.setReadOnly();
             prefs.edit().putInt("dgr_ludashi_ini_ver", 2).apply();
+        }
+
+        // Write default writable GameUserSettings.ini (Low graphics, 30 FPS, 854x480) on fresh install
+        File gameUserSettings = new File(ueCfgDir, "GameUserSettings.ini");
+        if (!gameUserSettings.exists()) {
+            writeText(gameUserSettings, GAME_USER_SETTINGS_CONTENT);
         }
     }
 

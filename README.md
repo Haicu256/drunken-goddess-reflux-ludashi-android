@@ -5,7 +5,7 @@ Bản đóng gói **All-in-One APK** dành cho Android chạy **Drunken Goddess 
 > **Tải APK mới nhất:** [Releases v5.0.2](https://github.com/Haicu256/drunken-goddess-reflux-ludashi-android/releases/tag/v5.0.2)
 > - Package ID: `com.drunkengoddess.reflux` (`versionCode=66`, `versionName=5.0.2`)
 > - File: `DrunkenGoddessReflux-Ludashi-AllInOne.apk` (`1,726,921,999 bytes` / `1.61 GiB`)
-> - SHA-256: `2e8ad2bfdcc194ec655a38d645a8306a7ef7bd94153b2f0e43b94c0c37fc96e6`
+> - SHA-256: `b4b488d6502b73318bb58d7b74efb602722cadd9c818af2c9697717933ddc6d5`
 > - Chữ ký APK: **v1 + v2 + v3** (tương thích rộng các hãng OEM Android 9–15)
 
 ---
@@ -22,9 +22,10 @@ Bản đóng gói **All-in-One APK** dành cho Android chạy **Drunken Goddess 
 - **Tương thích mọi máy Snapdragon được Ludashi hỗ trợ**:
   - Mặc định tự trích xuất và kiểm tra `GPUInformation.isDriverSupported("turnip27.0.0", ctx)`; nếu thiết bị/GPU không hỗ trợ Turnip 27.0.0 sẽ **tự động hạ về driver Vulkan hệ thống (`System`)** thay vì treo/báo `Shutdown`.
   - Nhận diện tự động Android Game Space (`android:appCategory="game"`, `android:isGame="true"`).
-- **Thông báo màn hình đen khi khởi động & Tự báo cập nhật GitHub (`v5.0.2`)**:
+- **Thông báo màn hình đen khi khởi động, Tự báo cập nhật GitHub & Cấu hình nhẹ mặc định (`v5.0.2`)**:
   - Tự hiển thị hộp thông báo kèm vòng xoay & bộ đếm giây (`"Chờ xíu, load khúc này hơi lâu..."`) trong lúc màn hình đen nạp UE5/shader để người mới không tưởng bị đơ; tự mờ ẩn khi game hiện hình (`0%` CPU sau khi ẩn).
   - Tự kiểm tra GitHub Release mới khi mở app (chạy nền, mất mạng tự bỏ qua im lặng) và hiện hộp thoại tải APK cài đè giữ nguyên save.
+  - Mặc định khi cài mới đặt sẵn **Đồ họa Thấp + 30 FPS + Độ phân giải 854×480** (`GameUserSettings.ini` có thể chỉnh lại trong Cài đặt game bất cứ lúc nào) giúp máy tầm trung vào là mượt, mát ngay.
 - **Điều khiển tối ưu cho màn hình cảm ứng**:
   - **D-Pad luôn hiển thị** ở góc dưới bên trái (`x=0.13, y=0.72, scale=1.15`) với **hitbox hình chữ thập** (`arm = 22%` chiều rộng) để không che/dính thao tác bấm các lá bài ở góc.
   - **Nút `ẨN` / `HIỆN`** ở góc trên bên trái màn hình (nằm gọn trong viền đen, không đè nút `[≡ ESC]`) cho phép ẩn/hiện toàn bộ phím ảo chỉ bằng 1 chạm.

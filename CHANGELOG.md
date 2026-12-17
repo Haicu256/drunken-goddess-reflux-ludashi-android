@@ -10,10 +10,13 @@
 - **Tự động kiểm tra bản cập nhật mới từ GitHub Releases (`DgrUpdateChecker.java`)**:
   - Chạy nền qua `https://api.github.com/repos/Haicu256/drunken-goddess-reflux-ludashi-android/releases/latest` (timeout `3 giây`), không cần thêm quyền mới, bỏ qua hoàn toàn im lặng nếu mất mạng hoặc đã là bản mới nhất.
   - Khi có tag mới hơn `versionName` đang cài: hiện hộp thoại tiếng Việt kèm tóm tắt thay đổi và 3 nút **Tải cập nhật** (mở thẳng link APK cài đè giữ save), **Để sau**, và **Bỏ qua bản này**.
+- **Cấu hình mặc định nhẹ, mát khi cài mới (`GameUserSettings.ini`)**:
+  - Tự tạo sẵn `GameUserSettings.ini` (khi chưa tồn tại, vẫn ghi được) với **Đồ họa Thấp** (`sg.*=0`, giữ `sg.EffectsQuality=3` để hiệu ứng vòng ma pháp không mất), **giới hạn 30 FPS** (`FrameRateLimit=30.000000`), **độ phân giải render 854×480** (`BorderlessRenderResolution=(X=854,Y=480)`, `sg.ResolutionQuality=66.6667023`, `bBacchusDefaultsApplied=True`).
+  - Người dùng máy mạnh vẫn vào Cài đặt trong game nâng lên Cao / 60 FPS / 1280×720 bình thường.
 
 ### Xác minh phát hành (Verification)
 - **APK**: `DrunkenGoddessReflux-Ludashi-AllInOne.apk` (`1,726,921,999 bytes`)
-- **SHA-256**: `2e8ad2bfdcc194ec655a38d645a8306a7ef7bd94153b2f0e43b94c0c37fc96e6`
+- **SHA-256**: `b4b488d6502b73318bb58d7b74efb602722cadd9c818af2c9697717933ddc6d5`
 - **Chữ ký**: `apksigner verify --min-sdk-version 21` → `v1=true`, `v2=true`, `v3=true` (`Number of signers: 1`).
 - **Kiểm thử**: 11/11 unit test so sánh phiên bản + test API GitHub thực tế + cài đè & chụp ảnh kiểm chứng trực tiếp trên vivo iQOO Z9 CN (`V2361A`).
 
