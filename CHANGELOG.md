@@ -1,5 +1,25 @@
 # Changelog
 
+## v5.0.3 (`versionCode=67`) — 2026-12-22
+
+### Sửa lỗi & Cứng hóa (Stability & Edge-Case Fixes)
+- **Kiểm tra toàn vẹn giải nén đến tận cuối `game_data.zip` (`DrunkenGoddessBootstrap.java`)**:
+  - Bổ sung `hasCoreGameFiles()` xác minh đủ 6 tệp cốt lõi bao gồm cả các DLL nằm cuối gói (`PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe`, `.pak`, `.ucas`, `.utoc`, `Engine/Binaries/ThirdParty/DbgHelp/dbghelp.dll`, `Engine/Binaries/ThirdParty/Steamworks/Steamv164/Win64/steam_api64.dll`) và chỉ ghi tệp dấu `.extract_ok` sau khi giải nén trọn vẹn.
+  - Nếu lần cài đầu bị tắt đột ngột ở 5% cuối, lần mở tiếp theo sẽ tự phát hiện và giải nén lại hoàn chỉnh thay vì crash thiếu DLL.
+  - Cài đè nâng cấp từ `v5.0.2` tự nhận đủ dữ liệu hiện có, không giải nén lại và giữ nguyên toàn bộ save/mod.
+- **Chống lỗi đua quyền bộ nhớ trên Android 9–10 (`API 28–29`) (`DrunkenGoddessBootstrap.java`)**:
+  - Kiểm tra `checkSelfPermission(WRITE_EXTERNAL_STORAGE)` trước khi giải nén trên `API < 30`, tránh lỗi `EACCES` ở lần khởi chạy đầu khi người dùng chưa kịp bấm "Cho phép".
+- **Chống tụt nút chuột trái khi chạm đa điểm (`TouchpadView.smali`)**:
+  - Bọc lệnh `injectPointerButtonRelease(BUTTON_LEFT)` trong `dgrFlushPendingClick()` bằng điều kiện `fingerPointerButtonLeft != null`, đảm bảo thao tác chạm/hủy trên cảm ứng không làm nhả nút chuột trái đang giữ từ nguồn khác.
+
+### Xác minh phát hành (Verification)
+- **APK**: `DrunkenGoddessReflux-Ludashi-AllInOne.apk` (`1,726,856,831 bytes`)
+- **SHA-256**: `83f6e25c577f83a40c9cace8266ba79214cdd7dc023e0dd4d9159f91fc05b248`
+- **Chữ ký**: `apksigner verify --min-sdk-version 21` → `v1=true`, `v2=true`, `v3=true` (`Number of signers: 1`), `zipalign -c -p 4` đạt.
+- **Kiểm chứng thực tế**: `dexdump -c` đạt, cài đè từ `v5.0.2` lên `v5.0.3` bằng `adb install --no-incremental -r` + ART verifier (`Success`) + chạy sống trên vivo iQOO Z9 CN (`V2361A`), giữ nguyên toàn bộ save game.
+
+---
+
 ## v5.0.2 (`versionCode=66`) — 2026-12-17
 
 ### Tính năng mới (New Features)

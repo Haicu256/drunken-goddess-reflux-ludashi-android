@@ -1,11 +1,11 @@
-# Drunken Goddess Reflux — Android All-in-One (Winlator Ludashi v5.0.2)
+# Drunken Goddess Reflux — Android All-in-One (Winlator Ludashi v5.0.3)
 
 Bản đóng gói **All-in-One APK** dành cho Android chạy **Drunken Goddess Reflux** (`PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe`) trên nền **Winlator Ludashi (Bionic / FEXCore 2611 / Proton 11.0-7 ARM64EC / DXVK 2.7.1 / Turnip 27.0.0)**, tích hợp sẵn **Việt hóa chọn ngôn ngữ riêng**, **bộ phím ảo + nút ẨN/HIỆN**, tự động cấp quyền và giải nén mod-friendly vào bộ nhớ ngoài.
 
-> **Tải APK mới nhất:** [Releases v5.0.2](https://github.com/Haicu256/drunken-goddess-reflux-ludashi-android/releases/tag/v5.0.2)
-> - Package ID: `com.drunkengoddess.reflux` (`versionCode=66`, `versionName=5.0.2`)
-> - File: `DrunkenGoddessReflux-Ludashi-AllInOne.apk` (`1,726,921,999 bytes` / `1.61 GiB`)
-> - SHA-256: `b4b488d6502b73318bb58d7b74efb602722cadd9c818af2c9697717933ddc6d5`
+> **Tải APK mới nhất:** [Releases v5.0.3](https://github.com/Haicu256/drunken-goddess-reflux-ludashi-android/releases/tag/v5.0.3)
+> - Package ID: `com.drunkengoddess.reflux` (`versionCode=67`, `versionName=5.0.3`)
+> - File: `DrunkenGoddessReflux-Ludashi-AllInOne.apk` (`1,726,856,831 bytes` / `1.61 GiB`)
+> - SHA-256: `83f6e25c577f83a40c9cace8266ba79214cdd7dc023e0dd4d9159f91fc05b248`
 > - Chữ ký APK: **v1 + v2 + v3** (tương thích rộng các hãng OEM Android 9–15)
 
 ---

@@ -6,6 +6,7 @@ import android.content.Context;
 import android.content.DialogInterface;
 import android.content.Intent;
 import android.content.SharedPreferences;
+import android.content.pm.PackageManager;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Environment;
@@ -43,6 +44,10 @@ public final class DrunkenGoddessBootstrap {
     private static final String GAME_EXE = GAME_DIR + "/PUKEY_GODDESS_SHOT_TRICK/Binaries/Win64/PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe";
     private static final String GAME_PAK = GAME_DIR + "/PUKEY_GODDESS_SHOT_TRICK/Content/Paks/PUKEY_GODDESS_SHOT_TRICK-Windows.pak";
     private static final String GAME_UCAS = GAME_DIR + "/PUKEY_GODDESS_SHOT_TRICK/Content/Paks/PUKEY_GODDESS_SHOT_TRICK-Windows.ucas";
+    private static final String GAME_UTOC = GAME_DIR + "/PUKEY_GODDESS_SHOT_TRICK/Content/Paks/PUKEY_GODDESS_SHOT_TRICK-Windows.utoc";
+    private static final String GAME_DBGHELP = GAME_DIR + "/Engine/Binaries/ThirdParty/DbgHelp/dbghelp.dll";
+    private static final String GAME_STEAM_API = GAME_DIR + "/Engine/Binaries/ThirdParty/Steamworks/Steamv164/Win64/steam_api64.dll";
+    private static final String EXTRACT_SENTINEL = GAME_DIR + "/.extract_ok";
     private static final String GAME_ZIP_ASSET = "game_data.zip";
     private static final long EXPECTED_EXTRACT_BYTES = 1155000000L;
     private static final long MIN_FREE_SPACE_BYTES = 1450000000L;
@@ -183,13 +188,29 @@ public final class DrunkenGoddessBootstrap {
         activity.runOnUiThread(new RootFSReadyTask(activity));
     }
 
-    static boolean isGameDataPresent() {
+    static boolean hasCoreGameFiles() {
         File exe = new File(GAME_EXE);
         File pak = new File(GAME_PAK);
         File ucas = new File(GAME_UCAS);
-        return exe.exists() && exe.canRead()
+        File utoc = new File(GAME_UTOC);
+        File dbghelp = new File(GAME_DBGHELP);
+        File steamApi = new File(GAME_STEAM_API);
+        return exe.exists() && exe.canRead() && exe.length() > 90000000L
             && pak.exists() && pak.length() > 500000000L
-            && ucas.exists() && ucas.length() > 350000000L;
+            && ucas.exists() && ucas.length() > 350000000L
+            && utoc.exists() && utoc.length() > 100000L
+            && dbghelp.exists() && dbghelp.length() > 1000000L
+            && steamApi.exists() && steamApi.length() > 5000000L;
+    }
+
+    static boolean isGameDataPresent() {
+        if (!hasCoreGameFiles()) return false;
+        File sentinel = new File(EXTRACT_SENTINEL);
+        if (sentinel.exists()) return true;
+        try {
+            writeText(sentinel, "ok\n");
+        } catch (Throwable ignored) {}
+        return true;
     }
 
     static boolean hasBundledGameZip(Context ctx) {
@@ -205,16 +226,21 @@ public final class DrunkenGoddessBootstrap {
     static void runSetupAndLaunch(MainActivity activity) {
         if (settingUp || storageDialogShowing || activity.isFinishing()) return;
 
-        // 1. All Files Access on Android 11+ (extract & read /sdcard/Games/DrunkenGoddessReflux, mod-friendly)
-        if (Build.VERSION.SDK_INT >= 30 && !Environment.isExternalStorageManager()) {
-            storageDialogShowing = true;
-            new AlertDialog.Builder(activity)
-                .setTitle("Cấp quyền bộ nhớ")
-                .setMessage("Game cần quyền truy cập tệp để tự động giải nén dữ liệu vào /sdcard/Games/DrunkenGoddessReflux (cho phép cài mod dễ dàng).\n\nNhấn 'Cấp quyền ngay', bật công tắc rồi quay lại app.")
-                .setCancelable(false)
-                .setPositiveButton("Cấp quyền ngay", new StoragePermClick(activity))
-                .setNegativeButton("Để sau", new StoragePermCancel())
-                .show();
+        // 1. Storage access: MANAGE_EXTERNAL_STORAGE on Android 11+, WRITE_EXTERNAL_STORAGE on Android 9-10
+        if (Build.VERSION.SDK_INT >= 30) {
+            if (!Environment.isExternalStorageManager()) {
+                storageDialogShowing = true;
+                new AlertDialog.Builder(activity)
+                    .setTitle("Cấp quyền bộ nhớ")
+                    .setMessage("Game cần quyền truy cập tệp để tự động giải nén dữ liệu vào /sdcard/Games/DrunkenGoddessReflux (cho phép cài mod dễ dàng).\n\nNhấn 'Cấp quyền ngay', bật công tắc rồi quay lại app.")
+                    .setCancelable(false)
+                    .setPositiveButton("Cấp quyền ngay", new StoragePermClick(activity))
+                    .setNegativeButton("Để sau", new StoragePermCancel())
+                    .show();
+                return;
+            }
+        } else if (Build.VERSION.SDK_INT >= 23
+                && activity.checkSelfPermission("android.permission.WRITE_EXTERNAL_STORAGE") != PackageManager.PERMISSION_GRANTED) {
             return;
         }
 
@@ -278,6 +304,7 @@ public final class DrunkenGoddessBootstrap {
 
         File destRoot = new File(GAME_DIR);
         destRoot.mkdirs();
+        try { new File(EXTRACT_SENTINEL).delete(); } catch (Throwable ignored) {}
         String destCanonical = destRoot.getCanonicalPath();
         long totalWritten = 0L;
         long lastUiBytes = 0L;
@@ -331,6 +358,12 @@ public final class DrunkenGoddessBootstrap {
             activity.runOnUiThread(new DismissProgressTask(dialogHolder));
         }
 
+        if (!hasCoreGameFiles()) {
+            throw new RuntimeException("Giải nén chưa hoàn tất, vui lòng mở lại app");
+        }
+        try {
+            writeText(new File(EXTRACT_SENTINEL), "ok\n");
+        } catch (Throwable ignored) {}
         if (!isGameDataPresent()) {
             throw new RuntimeException("Giải nén chưa hoàn tất, vui lòng mở lại app");
         }
